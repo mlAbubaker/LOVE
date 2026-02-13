@@ -2,8 +2,11 @@
 <html>
 <head>
     <title>Special Question 💖</title>
+
     <style>
         body {
+            margin:0;
+            overflow-x:hidden;
             background: linear-gradient(to right, #ff758c, #ff7eb3);
             text-align: center;
             font-family: Arial;
@@ -26,11 +29,11 @@
         }
 
         button {
-            padding: 12px 25px;
-            font-size: 18px;
-            margin: 15px;
+            padding: 18px 35px;   /* Bigger gifts */
+            font-size: 22px;
+            margin: 20px;
             border: none;
-            border-radius: 25px;
+            border-radius: 35px;
             cursor: pointer;
             transition: 0.3s;
         }
@@ -38,8 +41,8 @@
         #yesBtn {
             background-color: green;
             color: white;
-            filter: blur(3px);
-            opacity: 0.6;
+            filter: blur(1px);
+            opacity: 0.8;
             cursor: not-allowed;
         }
 
@@ -48,58 +51,131 @@
             color: white;
         }
 
+        .gift-btn {
+            background-color: purple;
+            color: white;
+        }
+
         .final-message {
-            font-size: 26px;
-            margin-top: 50px;
+            font-size: 24px;
+            margin-top: 30px;
+        }
+
+        .emoji {
+            font-size: 70px;
+            margin-top: 20px;
+        }
+
+        /* Rose Rain */
+        .rose {
+            position: fixed;
+            top: -50px;
+            font-size: 25px;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
         }
 
     </style>
 </head>
 <body>
 
-    <h1>WILL YOU SAY ME HAPPY VALENTINE'S DAY? 💖❤️</h1>
+<h1>WILL YOU SAY ME HAPPY VALENTINE'S DAY? 💖❤️</h1>
 
-    <input type="text" id="loveInput">
+<input type="text" id="loveInput">
 
-    <br>
+<br>
 
-    <button id="yesBtn" disabled onclick="showLove()">YES 💖</button>
-    <button id="noBtn" onclick="showNo()">NO 🙈</button>
+<button id="yesBtn" disabled onclick="showLove()">YES 💖</button>
+<button id="noBtn" onclick="showNo()">NO 🙈</button>
 
-    <script>
-        const input = document.getElementById("loveInput");
-        const yesBtn = document.getElementById("yesBtn");
+<script>
 
-        input.addEventListener("input", function() {
-            if (input.value.trim().toUpperCase() === "I LOVE YOU") {
-                yesBtn.disabled = false;
-                yesBtn.style.filter = "blur(0px)";
-                yesBtn.style.opacity = "1";
-                yesBtn.style.cursor = "pointer";
-            } else {
-                yesBtn.disabled = true;
-                yesBtn.style.filter = "blur(3px)";
-                yesBtn.style.opacity = "0.6";
-                yesBtn.style.cursor = "not-allowed";
-            }
-        });
+const input = document.getElementById("loveInput");
+const yesBtn = document.getElementById("yesBtn");
 
-        function showLove() {
-            document.body.innerHTML = `
-                <div class="final-message">
-                    💖 Thank You Kainat I love You TOO AND HAPPY VALENTINE'S DAY 💖
-                </div>
-            `;
-        }
+input.addEventListener("input", function() {
+    if (input.value.trim().toUpperCase() === "I LOVE YOU") {
+        yesBtn.disabled = false;
+        yesBtn.style.filter = "blur(0px)";
+        yesBtn.style.opacity = "1";
+        yesBtn.style.cursor = "pointer";
+    } else {
+        yesBtn.disabled = true;
+        yesBtn.style.filter = "blur(1px)";
+        yesBtn.style.opacity = "0.8";
+        yesBtn.style.cursor = "not-allowed";
+    }
+});
 
-        function showNo() {
-            document.body.innerHTML = `
-                <div class="final-message">
-                    💝 Thank You ITS okay But mare Taraf say ap ko HAPPY VALENTINE'S DAY 💝 hehehe
-                </div>
-            `;
-        }
-    </script>
+function showLove() {
+    document.body.innerHTML = `
+        <div class="emoji">🌹</div>
+
+        <div class="final-message">
+            💖 Thank You Kainat I Love You TOO 💖 <br>
+            HAPPY VALENTINE'S DAY My Future Wife 😘
+        </div>
+
+        <br><br>
+
+        <button class="gift-btn" onclick="gift1()">🎁 Gift 1</button>
+        <button class="gift-btn" onclick="gift2()">🎁 Gift 2</button>
+        <button class="gift-btn" onclick="gift3()">🎁 Gift 3</button>
+
+        <div id="giftResult" style="margin-top:40px;"></div>
+    `;
+
+    startRoseRain(); // start rain
+}
+
+function showNo() {
+    document.body.innerHTML = `
+        <div class="final-message">
+            💝 Thank You ITS okay But mare Taraf say ap ko HAPPY VALENTINE'S DAY 💝
+        </div>
+    `;
+}
+
+function gift1() {
+    document.getElementById("giftResult").innerHTML =
+        "<h2>😜 Try Next Gift</h2>";
+}
+
+function gift2() {
+    document.getElementById("giftResult").innerHTML =
+        "<h2>😆 Try Next Gift</h2>";
+}
+
+function gift3() {
+    document.getElementById("giftResult").innerHTML = `
+        <img src="https://pngimg.com/uploads/rose/rose_PNG655.png" width="150"><br><br>
+        <div class="emoji">🧸</div>
+        <h2>
+        For My Beautiful Future Wife 💖 <br><br>
+        Tum meri life ka sab se pyara gift ho 😘 <br>
+        Inshallah ek din ye Gift ma lou ga  🌹❤️
+        </h2>
+    `;
+}
+
+/* Rose Rain Function */
+function startRoseRain() {
+    for (let i = 0; i < 25; i++) {
+        let rose = document.createElement("div");
+        rose.className = "rose";
+        rose.innerHTML = "🌹";
+        rose.style.left = Math.random() * 100 + "vw";
+        rose.style.animationDuration = (3 + Math.random() * 5) + "s";
+        document.body.appendChild(rose);
+    }
+}
+
+</script>
 
 </body>
 </html>
