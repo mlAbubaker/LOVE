@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Special Question 💖</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            text-align: center;
+            font-family: Arial;
+            padding-top: 120px;
+            color: white;
+        }
+
+        h1 {
+            font-size: 30px;
+        }
+
+        input {
+            padding: 12px;
+            font-size: 18px;
+            border-radius: 10px;
+            border: none;
+            margin-top: 25px;
+            outline: none;
+            text-align: center;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            margin: 15px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #yesBtn {
+            background-color: green;
+            color: white;
+            filter: blur(3px);
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #noBtn {
+            background-color: red;
+            color: white;
+        }
+
+        .final-message {
+            font-size: 26px;
+            margin-top: 50px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>WILL YOU SAY ME HAPPY VALENTINE'S DAY? 💖❤️</h1>
+
+    <input type="text" id="loveInput">
+
+    <br>
+
+    <button id="yesBtn" disabled onclick="showLove()">YES 💖</button>
+    <button id="noBtn" onclick="showNo()">NO 🙈</button>
+
+    <script>
+        const input = document.getElementById("loveInput");
+        const yesBtn = document.getElementById("yesBtn");
+
+        input.addEventListener("input", function() {
+            if (input.value.trim().toUpperCase() === "I LOVE YOU") {
+                yesBtn.disabled = false;
+                yesBtn.style.filter = "blur(0px)";
+                yesBtn.style.opacity = "1";
+                yesBtn.style.cursor = "pointer";
+            } else {
+                yesBtn.disabled = true;
+                yesBtn.style.filter = "blur(3px)";
+                yesBtn.style.opacity = "0.6";
+                yesBtn.style.cursor = "not-allowed";
+            }
+        });
+
+        function showLove() {
+            document.body.innerHTML = `
+                <div class="final-message">
+                    💖 Thank You Kainat I love You TOO AND HAPPY VALENTINE'S DAY 💖
+                </div>
+            `;
+        }
+
+        function showNo() {
+            document.body.innerHTML = `
+                <div class="final-message">
+                    💝 Thank You ITS okay But mare Taraf say ap ko HAPPY VALENTINE'S DAY 💝 hehehe
+                </div>
+            `;
+        }
+    </script>
+
+</body>
+</html>
